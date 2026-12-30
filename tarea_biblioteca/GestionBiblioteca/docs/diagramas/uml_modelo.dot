@@ -1,0 +1,21 @@
+digraph G { rankdir=BT; dpi=170; newrank=true; nodesep=0.35; ranksep=0.55; 
+node [shape=plaintext, fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9, color="#1F4E79", fontcolor="#1F4E79"];
+subgraph cluster_0 { label="biblioteca.modelo"; fontname="DejaVu Sans Bold"; fontsize=12; fontcolor="#1F4E79"; color="#1F4E79"; style="rounded,dashed";
+Identificable [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«interface»</FONT><BR/><I>Identificable</I></TD></TR><TR><TD> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ getId() : int<BR ALIGN="LEFT"/>+ setId(id : int) : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Describible [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«interface»</FONT><BR/><I>Describible</I></TD></TR><TR><TD> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ getResumen() : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+EntidadBase [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«abstract»</FONT><BR/><I>EntidadBase</I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- id : int<BR ALIGN="LEFT"/>- fechaRegistro : LocalDate<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ getId() : int<BR ALIGN="LEFT"/>+ setId(id : int) : void<BR ALIGN="LEFT"/>+ equals(o : Object) : boolean<BR ALIGN="LEFT"/>+ hashCode() : int<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Persona [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«abstract»</FONT><BR/><I>Persona</I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- nombre : String<BR ALIGN="LEFT"/>- apellido : String<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ getNombreCompleto() : String<BR ALIGN="LEFT"/>+ toString() : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Autor [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>Autor</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- nacionalidad : String<BR ALIGN="LEFT"/>- anioNacimiento : int<BR ALIGN="LEFT"/>- biografia : String<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ copiarDatosDe(otro : Autor) : void<BR ALIGN="LEFT"/>+ getResumen() : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Libro [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>Libro</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- titulo : String<BR ALIGN="LEFT"/>- isbn : String<BR ALIGN="LEFT"/>- anioPublicacion : int<BR ALIGN="LEFT"/>- paginas : int<BR ALIGN="LEFT"/>- genero : Genero<BR ALIGN="LEFT"/>- autor : Autor<BR ALIGN="LEFT"/>- descripcion : String<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ copiarDatosDe(otro : Libro) : void<BR ALIGN="LEFT"/>+ getResumen() : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Genero [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«enumeration»</FONT><BR/><B>Genero</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">NOVELA, CIENCIA_FICCION, FANTASIA,<BR ALIGN="LEFT"/>MISTERIO, HISTORIA, POESIA,<BR ALIGN="LEFT"/>INFANTIL, TECNOLOGIA<BR ALIGN="LEFT"/>- nombreVisible : String<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ getNombreVisible() : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+EntidadBase -> Identificable [arrowhead=empty, style=dashed];
+Persona -> EntidadBase [arrowhead=empty];
+Autor -> Persona [arrowhead=empty];
+Libro -> EntidadBase [arrowhead=empty];
+Autor -> Describible [arrowhead=empty, style=dashed];
+Libro -> Describible [arrowhead=empty, style=dashed];
+Libro -> Autor [arrowhead=vee, label=" autor  0..*  →  1 "];
+Libro -> Genero [arrowhead=vee, label=" genero "];
+}

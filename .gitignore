@@ -1,0 +1,18 @@
+# Salida de compilación
+*.class
+*.jar
+bin/
+fuentes.txt
+
+# Copias empaquetadas (se generan con zip a partir de estas carpetas)
+*.zip
+
+# Librerías descargadas (ver tarea_agenda/AgendaElectronica/lib/LEEME.txt)
+tarea_agenda/AgendaElectronica/lib/*.jar
+
+# Bases de datos que crean los programas al ejecutarse
+*.db
+
+# Secretos y configuración local
+.env
+.env.*

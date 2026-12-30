@@ -1,0 +1,8 @@
+Esta carpeta debe contener el driver JDBC de SQLite: sqlite-jdbc-3.41.2.2.jar
+
+No se guarda en el repositorio porque es una librería externa. Descárguelo de
+Maven Central y póngalo aquí con ese mismo nombre:
+
+https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.41.2.2/sqlite-jdbc-3.41.2.2.jar
+
+Después ejecute compilar_y_ejecutar.bat (Windows) o compilar_y_ejecutar.sh (Linux/macOS).

@@ -1,0 +1,41 @@
+digraph G { rankdir=BT; dpi=170; newrank=true; nodesep=0.35; ranksep=0.55; 
+node [shape=plaintext, fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9, color="#1F4E79", fontcolor="#1F4E79"];
+subgraph cluster_0 { label="biblioteca.vista"; fontname="DejaVu Sans Bold"; fontsize=12; fontcolor="#1F4E79"; color="#1F4E79"; style="rounded,dashed";
+OyenteCambios [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«interface»</FONT><BR/><I>OyenteCambios</I></TD></TR><TR><TD> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ datosCambiados() : void<BR ALIGN="LEFT"/>+ mostrarEstado(msg : String) : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+VentanaPrincipal [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>VentanaPrincipal</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- servicio : BibliotecaServicio<BR ALIGN="LEFT"/>- pestanas : JTabbedPane<BR ALIGN="LEFT"/>- panelLibros : PanelLibros<BR ALIGN="LEFT"/>- panelAutores : PanelAutores<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- crearMenu() : JMenuBar<BR ALIGN="LEFT"/>+ guardar() : boolean<BR ALIGN="LEFT"/>- abrir() / guardarComo() / exportar()<BR ALIGN="LEFT"/>- confirmarCambiosPendientes() : boolean<BR ALIGN="LEFT"/>- salir() : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+PanelBase [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«abstract»</FONT><BR/><I>PanelBase&lt;T&gt;</I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"># servicio : BibliotecaServicio<BR ALIGN="LEFT"/># oyente : OyenteCambios<BR ALIGN="LEFT"/># modeloTabla : ModeloTablaBase&lt;T&gt;<BR ALIGN="LEFT"/># tabla : JTable<BR ALIGN="LEFT"/># seleccionado : T<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"># construirInterfaz() : void<BR ALIGN="LEFT"/>+ nuevo() / guardar() / eliminar()<BR ALIGN="LEFT"/># construirFormulario() : JPanel {abstract}<BR ALIGN="LEFT"/># construirBusqueda() : JPanel {abstract}<BR ALIGN="LEFT"/># leerFormulario() : T {abstract}<BR ALIGN="LEFT"/># mostrarEnFormulario(o : T) {abstract}<BR ALIGN="LEFT"/>+ refrescar() : void {abstract}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+PanelLibros [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>PanelLibros</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- txtTitulo, txtIsbn : JTextField<BR ALIGN="LEFT"/>- cmbAutor : JComboBox&lt;Autor&gt;<BR ALIGN="LEFT"/>- radiosGenero : Map&lt;Genero,JRadioButton&gt;<BR ALIGN="LEFT"/>- txtDescripcion : JTextArea<BR ALIGN="LEFT"/>- txtBuscarTitulo, txtBuscarAutor<BR ALIGN="LEFT"/>- cmbBuscarGenero : JComboBox<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ aplicarFiltro(t, a, g)<BR ALIGN="LEFT"/>+ quitarFiltros()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+PanelAutores [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>PanelAutores</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- txtNombre, txtApellido : JTextField<BR ALIGN="LEFT"/>- cmbNacionalidad : JComboBox&lt;String&gt;<BR ALIGN="LEFT"/>- txtBiografia : JTextArea<BR ALIGN="LEFT"/>- lstLibros : JList&lt;String&gt;<BR ALIGN="LEFT"/>- txtBuscar : JTextField<BR ALIGN="LEFT"/></TD></TR><TR><TD> </TD></TR></TABLE>>];
+ModeloTablaBase [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«abstract»</FONT><BR/><I>ModeloTablaBase&lt;T&gt;</I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- columnas : String[]<BR ALIGN="LEFT"/>- filas : List&lt;T&gt;<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"># obtenerValor(o : T, col : int) {abstract}<BR ALIGN="LEFT"/>+ setDatos(d : List&lt;T&gt;)<BR ALIGN="LEFT"/>+ getObjeto(fila : int) : T<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ModeloTablaLibros [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>ModeloTablaLibros</B></TD></TR></TABLE>>];
+ModeloTablaAutores [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>ModeloTablaAutores</B></TD></TR></TABLE>>];
+DialogoAyuda [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>DialogoAyuda</B></TD></TR><TR><TD> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ mostrarTema(t : int)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+DialogoAcercaDe [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>DialogoAcercaDe</B></TD></TR></TABLE>>];
+Estilo [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«utilidad»</FONT><BR/><B>Estilo</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ AZUL, VERDE, ROJO : Color<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ borde(t : String) : Border<BR ALIGN="LEFT"/>+ boton(...) : JButton<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="javax.swing"; fontname="DejaVu Sans Bold"; fontsize=12; fontcolor="#1F4E79"; color="#1F4E79"; style="rounded,dashed";
+JFrame [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«Swing»</FONT><BR/><B>JFrame</B></TD></TR></TABLE>>];
+JPanel [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«Swing»</FONT><BR/><B>JPanel</B></TD></TR></TABLE>>];
+JDialog [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«Swing»</FONT><BR/><B>JDialog</B></TD></TR></TABLE>>];
+AbstractTableModel [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«Swing»</FONT><BR/><B>AbstractTableModel</B></TD></TR></TABLE>>];
+}
+Main [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«paquete biblioteca.app»</FONT><BR/><B>Main</B></TD></TR><TR><TD> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ main(args : String[])  {static}<BR ALIGN="LEFT"/>+ configurarInterfaz()  {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+VentanaPrincipal -> JFrame [arrowhead=empty];
+VentanaPrincipal -> OyenteCambios [arrowhead=empty, style=dashed];
+PanelBase -> JPanel [arrowhead=empty];
+PanelLibros -> PanelBase [arrowhead=empty];
+PanelAutores -> PanelBase [arrowhead=empty];
+ModeloTablaBase -> AbstractTableModel [arrowhead=empty];
+ModeloTablaLibros -> ModeloTablaBase [arrowhead=empty];
+ModeloTablaAutores -> ModeloTablaBase [arrowhead=empty];
+DialogoAyuda -> JDialog [arrowhead=empty];
+DialogoAcercaDe -> JDialog [arrowhead=empty];
+VentanaPrincipal -> PanelLibros [arrowhead=none, dir=both, arrowtail=diamond];
+VentanaPrincipal -> PanelAutores [arrowhead=none, dir=both, arrowtail=diamond];
+PanelBase -> ModeloTablaBase [arrowhead=none, dir=both, arrowtail=odiamond];
+PanelBase -> OyenteCambios [arrowhead=vee, label=" notifica "];
+VentanaPrincipal -> DialogoAyuda [arrowhead=vee, style=dashed, label=" abre "];
+VentanaPrincipal -> DialogoAcercaDe [arrowhead=vee, style=dashed, label=" abre "];
+Main -> VentanaPrincipal [arrowhead=vee, style=dashed, label=" crea "];
+}

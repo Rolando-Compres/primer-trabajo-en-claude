@@ -1,0 +1,16 @@
+digraph G { rankdir=TB; dpi=170; newrank=true; nodesep=0.35; ranksep=0.55; 
+node [shape=plaintext, fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9, color="#1F4E79", fontcolor="#1F4E79"];
+app [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" COLOR="#1F4E79"><TR><TD BGCOLOR="#D6E4F0" WIDTH="60" ALIGN="LEFT"> </TD><TD BORDER="0"> </TD></TR><TR><TD COLSPAN="2" BGCOLOR="#F7FAFD" CELLPADDING="10"><B>biblioteca.app</B></TD></TR></TABLE>>];
+vista [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" COLOR="#1F4E79"><TR><TD BGCOLOR="#D6E4F0" WIDTH="60" ALIGN="LEFT"> </TD><TD BORDER="0"> </TD></TR><TR><TD COLSPAN="2" BGCOLOR="#F7FAFD" CELLPADDING="10"><B>biblioteca.vista</B></TD></TR></TABLE>>];
+servicio [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" COLOR="#1F4E79"><TR><TD BGCOLOR="#D6E4F0" WIDTH="60" ALIGN="LEFT"> </TD><TD BORDER="0"> </TD></TR><TR><TD COLSPAN="2" BGCOLOR="#F7FAFD" CELLPADDING="10"><B>biblioteca.servicio</B></TD></TR></TABLE>>];
+persistencia [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" COLOR="#1F4E79"><TR><TD BGCOLOR="#D6E4F0" WIDTH="60" ALIGN="LEFT"> </TD><TD BORDER="0"> </TD></TR><TR><TD COLSPAN="2" BGCOLOR="#F7FAFD" CELLPADDING="10"><B>biblioteca.persistencia</B></TD></TR></TABLE>>];
+modelo [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" COLOR="#1F4E79"><TR><TD BGCOLOR="#D6E4F0" WIDTH="60" ALIGN="LEFT"> </TD><TD BORDER="0"> </TD></TR><TR><TD COLSPAN="2" BGCOLOR="#F7FAFD" CELLPADDING="10"><B>biblioteca.modelo</B></TD></TR></TABLE>>];
+app -> vista [arrowhead=vee, style=dashed, label=" usa "];
+app -> servicio [arrowhead=vee, style=dashed, label=" usa "];
+vista -> servicio [arrowhead=vee, style=dashed, label=" usa "];
+vista -> modelo [arrowhead=vee, style=dashed, label=" usa "];
+servicio -> persistencia [arrowhead=vee, style=dashed, label=" usa "];
+servicio -> modelo [arrowhead=vee, style=dashed, label=" usa "];
+persistencia -> modelo [arrowhead=vee, style=dashed, label=" usa "];
+}

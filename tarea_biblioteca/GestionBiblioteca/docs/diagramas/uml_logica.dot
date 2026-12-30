@@ -1,0 +1,38 @@
+digraph G { rankdir=BT; dpi=170; newrank=true; nodesep=0.35; ranksep=0.55; 
+node [shape=plaintext, fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9, color="#1F4E79", fontcolor="#1F4E79"];
+subgraph cluster_0 { label="biblioteca.persistencia"; fontname="DejaVu Sans Bold"; fontsize=12; fontcolor="#1F4E79"; color="#1F4E79"; style="rounded,dashed";
+Repositorio [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«interface»</FONT><BR/><I>Repositorio&lt;T extends Identificable&gt;</I></TD></TR><TR><TD> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ agregar(e : T) : T<BR ALIGN="LEFT"/>+ actualizar(e : T) : boolean<BR ALIGN="LEFT"/>+ eliminar(id : int) : boolean<BR ALIGN="LEFT"/>+ buscarPorId(id : int) : Optional&lt;T&gt;<BR ALIGN="LEFT"/>+ listarTodos() : List&lt;T&gt;<BR ALIGN="LEFT"/>+ cantidad() : int<BR ALIGN="LEFT"/>+ limpiar() : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+RepositorioMemoria [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«abstract»</FONT><BR/><I>RepositorioMemoria&lt;T&gt;</I></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"># elementos : List&lt;T&gt;<BR ALIGN="LEFT"/>- siguienteId : int<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">(implementa todo el CRUD)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+RepositorioAutores [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>RepositorioAutores</B></TD></TR><TR><TD> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ buscarPorTexto(t : String) : List&lt;Autor&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+RepositorioLibros [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>RepositorioLibros</B></TD></TR><TR><TD> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ buscarPorAutor(a : Autor) : List&lt;Libro&gt;<BR ALIGN="LEFT"/>+ existeIsbn(isbn : String, id : int) : boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+DatosBiblioteca [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>DatosBiblioteca</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- autores : RepositorioAutores<BR ALIGN="LEFT"/>- libros : RepositorioLibros<BR ALIGN="LEFT"/></TD></TR><TR><TD> </TD></TR></TABLE>>];
+GestorArchivos [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>GestorArchivos</B></TD></TR><TR><TD> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ guardar(d : DatosBiblioteca, f : File)<BR ALIGN="LEFT"/>+ cargar(f : File) : DatosBiblioteca<BR ALIGN="LEFT"/>+ exportarLibrosCsv(l : List&lt;Libro&gt;, f : File)<BR ALIGN="LEFT"/>+ exportarAutoresCsv(l : List&lt;Autor&gt;, f : File)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="biblioteca.servicio"; fontname="DejaVu Sans Bold"; fontsize=12; fontcolor="#1F4E79"; color="#1F4E79"; style="rounded,dashed";
+FiltroLibro [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><FONT POINT-SIZE="9">«interface»</FONT><BR/><I>FiltroLibro</I></TD></TR><TR><TD> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ cumple(l : Libro) : boolean<BR ALIGN="LEFT"/>+ todos() : FiltroLibro  {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+FiltroPorTitulo [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>FiltroPorTitulo</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- texto : String<BR ALIGN="LEFT"/></TD></TR><TR><TD> </TD></TR></TABLE>>];
+FiltroPorAutor [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>FiltroPorAutor</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- texto : String<BR ALIGN="LEFT"/></TD></TR><TR><TD> </TD></TR></TABLE>>];
+FiltroPorGenero [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>FiltroPorGenero</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- genero : Genero<BR ALIGN="LEFT"/></TD></TR><TR><TD> </TD></TR></TABLE>>];
+FiltroCompuesto [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>FiltroCompuesto</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- filtros : List&lt;FiltroLibro&gt;<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ agregar(f : FiltroLibro)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+BibliotecaServicio [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>BibliotecaServicio</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- datos : DatosBiblioteca<BR ALIGN="LEFT"/>- gestorArchivos : GestorArchivos<BR ALIGN="LEFT"/>- archivoActual : File<BR ALIGN="LEFT"/>- modificado : boolean<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ guardarAutor(a : Autor) : Autor<BR ALIGN="LEFT"/>+ eliminarAutor(a : Autor)<BR ALIGN="LEFT"/>+ listarAutores() : List&lt;Autor&gt;<BR ALIGN="LEFT"/>+ guardarLibro(l : Libro) : Libro<BR ALIGN="LEFT"/>+ eliminarLibro(l : Libro)<BR ALIGN="LEFT"/>+ buscarLibros(f : FiltroLibro) : List&lt;Libro&gt;<BR ALIGN="LEFT"/>+ crearFiltro(titulo, autor, genero) : FiltroLibro<BR ALIGN="LEFT"/>+ guardar(f : File) / cargar(f : File)<BR ALIGN="LEFT"/>+ exportarLibros(f) / exportarAutores(f)<BR ALIGN="LEFT"/>+ cargarDatosDeEjemplo()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ValidacionException [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>ValidacionException</B></TD></TR></TABLE>>];
+Exception [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#1F4E79" BGCOLOR="#F7FAFD"><TR><TD BGCOLOR="#D6E4F0"><B>java.lang.Exception</B></TD></TR></TABLE>>];
+}
+RepositorioMemoria -> Repositorio [arrowhead=empty, style=dashed];
+RepositorioAutores -> RepositorioMemoria [arrowhead=empty];
+RepositorioLibros -> RepositorioMemoria [arrowhead=empty];
+DatosBiblioteca -> RepositorioAutores [arrowhead=none, dir=both, arrowtail=diamond, label=" 1 "];
+DatosBiblioteca -> RepositorioLibros [arrowhead=none, dir=both, arrowtail=diamond, label=" 1 "];
+GestorArchivos -> DatosBiblioteca [arrowhead=vee, style=dashed, label=" guarda/carga "];
+FiltroPorTitulo -> FiltroLibro [arrowhead=empty, style=dashed];
+FiltroPorAutor -> FiltroLibro [arrowhead=empty, style=dashed];
+FiltroPorGenero -> FiltroLibro [arrowhead=empty, style=dashed];
+FiltroCompuesto -> FiltroLibro [arrowhead=empty, style=dashed];
+FiltroCompuesto -> FiltroLibro [arrowhead=none, dir=both, arrowtail=odiamond, label=" 0..* "];
+BibliotecaServicio -> DatosBiblioteca [arrowhead=vee];
+BibliotecaServicio -> GestorArchivos [arrowhead=vee];
+BibliotecaServicio -> FiltroLibro [arrowhead=vee, style=dashed, label=" usa "];
+BibliotecaServicio -> ValidacionException [arrowhead=vee, style=dashed, label=" lanza "];
+ValidacionException -> Exception [arrowhead=empty];
+}
